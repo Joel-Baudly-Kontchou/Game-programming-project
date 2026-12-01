@@ -58,6 +58,7 @@ public class MyWorld extends World
     {
         showText("GAME OVER!", 300, 200); 
         Greenfoot.stop();
+        Greenfoot.setWorld(new GameOverWorld());
     }
     
     public int getScore(){

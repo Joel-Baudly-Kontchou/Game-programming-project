@@ -20,9 +20,6 @@ public class Player extends Actor
         if(isGameWon()){
             transitionToGameWonWorld();
         }
-        if(Greenfoot.isKeyDown("space")){
-            Greenfoot.playSound("eating.wav");
-        }
     }
     private void move(){
         if (Greenfoot.isKeyDown("left")){
@@ -37,20 +34,18 @@ public class Player extends Actor
 
         if (object != null)
         {
-            Greenfoot.playSound("eating.wav");
             getWorld().removeObject(object);
             MyWorld world = (MyWorld)getWorld();
             world.addScore();
     }
     }
     private void hitBadObject(){
-        BadObject object =
-            (BadObject)getOneIntersectingObject(BadObject.class);
+        BadObject object = (BadObject)getOneIntersectingObject(BadObject.class);
 
         if (object != null)
         {
-            Greenfoot.playSound("explosion.wav");
-            transitionToGameOverWolrd();
+            MyWorld world = (MyWorld)getWorld();
+            world.gameOver();
         }
     }
     
