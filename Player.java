@@ -37,6 +37,7 @@ public class Player extends Actor
             getWorld().removeObject(object);
             MyWorld world = (MyWorld)getWorld();
             world.addScore();
+            Greenfoot.playSound("eating.wav");
     }
     }
     private void hitBadObject(){
@@ -44,8 +45,8 @@ public class Player extends Actor
 
         if (object != null)
         {
-            MyWorld world = (MyWorld)getWorld();
-            world.gameOver();
+            Greenfoot.playSound("explosive.wav");
+            transitionToGameOverWorld();
         }
     }
     
@@ -63,7 +64,7 @@ public class Player extends Actor
         }
     }
     
-    public void transitionToGameOverWolrd(){
+    public void transitionToGameOverWorld(){
         World gameOverWorld = new GameOverWorld();
         Greenfoot.setWorld(gameOverWorld);
     }
